@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="uz-Latn-new">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#170d35">
+  <meta name="description" content="Sensei AI — seni taniydigan, bosqiçma-bosqiç örgatadigan şaxsiy AI mentor.">
+  <title>Sensei AI — Şaxsiy AI mentor</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/style.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script defer src="/static/js/app.js"></script>
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+  <div class="ambient ambient-three"></div>
+  <div class="grain"></div>
+
+  <section id="splash" class="splash" aria-label="Sensei AI yuklanmoqda">
+    <div class="splash-orb-wrap">
+      <span class="splash-dot"></span>
+      <span class="splash-stem"></span>
+      <span class="splash-plus">+</span>
+      <span class="splash-orb-core"></span>
+    </div>
+    <div class="splash-brand">Sensei <span>AI</span></div>
+    <p>Bilim sari birga.</p>
+    <div class="splash-progress"><span></span></div>
+  </section>
+
+  <main id="onboarding" class="onboarding hidden">
+    <div class="onboard-glow"></div>
+    <div class="onboard-card glass-card">
+      <div class="brand-lockup large">
+        <div class="brand-orb"><span></span></div>
+        <div><strong>Sensei <em>AI</em></strong><small>Shaxsiy bilim yo‘ldoşıng</small></div>
+      </div>
+      <div class="eyebrow"><span class="eyebrow-dot"></span> Senga mos o‘rganish</div>
+      <h1>Salom! Bir-birimiz bilan <span>tanişamiz.</span></h1>
+      <p class="muted lead">Men senga tayyor javobni berib qo‘ymayman. Avval qanday fikrlashingni tushunaman, keyin sen bilan birga o‘rganaman.</p>
+      <form id="profile-form" class="onboard-form">
+        <label for="student-name">Isming nima?</label>
+        <input id="student-name" name="name" type="text" maxlength="80" placeholder="Masalan, Yodgorbek" autocomplete="given-name" required>
+        <label>Qaysi fan bo‘yicha birga ishlaymiz?</label>
+        <div class="subject-choice" role="radiogroup" aria-label="Fan tanlash">
+          <label class="subject-option selected"><input type="radio" name="subject" value="ielts_writing" checked><span class="subject-icon"><i data-lucide="file-pen-line"></i></span><span><b>IELTS Writing</b><small>Essay va akademik yozuv</small></span><i data-lucide="check-circle-2" class="subject-check"></i></label>
+          <label class="subject-option"><input type="radio" name="subject" value="sat_math"><span class="subject-icon"><i data-lucide="calculator"></i></span><span><b>SAT Math</b><small>Algebra va matematik fikrlash</small></span><i data-lucide="check-circle-2" class="subject-check"></i></label>
+          <label class="subject-option"><input type="radio" name="subject" value="english"><span class="subject-icon"><i data-lucide="languages"></i></span><span><b>Ingliz tili</b><small>Grammar, vocabulary va speaking</small></span><i data-lucide="check-circle-2" class="subject-check"></i></label>
+          <div class="subject-option disabled"><span class="subject-icon"><i data-lucide="atom"></i></span><span><b>Boshqa fanlar</b><small>Tez orada</small></span><span class="soon-pill">Tez orada</span></div>
+        </div>
+        <button class="btn btn-primary btn-wide" type="submit">Boshlaymiz <i data-lucide="arrow-right"></i></button>
+      </form>
+      <div class="privacy-note"><i data-lucide="shield-check"></i><span>Profiling va dars tarixing shu qurilmadagi maʼlumotlar bazasida saqlanadi.</span></div>
+    </div>
+    <div class="onboard-side-note">O‘rganish — bir qadamdan boshlanadi.</div>
+  </main>
+
+  <div id="assessment-modal" class="modal-shell hidden" role="dialog" aria-modal="true" aria-labelledby="assessment-title">
+    <div class="modal-card glass-card assessment-card">
+      <div class="modal-topline"><span class="eyebrow">Birinçi tanişuv</span><span id="assessment-step" class="step-count">1 / 5</span></div>
+      <div class="assessment-progress"><span id="assessment-progress-bar"></span></div>
+      <div class="sensei-mini"><div class="mini-orb"></div><span>Sensei seni yaxşiroq tanişmoqçi.</span></div>
+      <h2 id="assessment-title">Qani, fikrlab ko‘ramiz.</h2>
+      <p class="muted">Bu imtihon emas. Javoblaring menga qaysi joydan boshlashni tushunishga yordam beradi.</p>
+      <form id="assessment-form">
+        <div id="assessment-questions" class="assessment-questions"></div>
+        <div class="modal-actions"><button id="assessment-back" class="btn btn-ghost hidden" type="button"><i data-lucide="arrow-left"></i> Orqaga</button><button id="assessment-next" class="btn btn-primary" type="button">Keyingi savol <i data-lucide="arrow-right"></i></button><button id="assessment-submit" class="btn btn-primary hidden" type="submit">Javoblarni yuborish <i data-lucide="sparkles"></i></button></div>
+      </form>
+    </div>
+  </div>
+
+  <div id="app-shell" class="app-shell hidden">
+    <aside class="sidebar glass-panel">
+      <a class="brand-lockup" href="#lesson" aria-label="Sensei AI bosh sahifa">
+        <div class="brand-orb small-orb"><span></span></div>
+        <div><strong>Sensei <em>AI</em></strong><small>Shaxsiy mentor</small></div>
+      </a>
+      <div class="sidebar-divider"></div>
+      <div class="sidebar-label">O‘QUV XONASI</div>
+      <nav class="main-nav">
+        <button class="nav-item active" data-view="lesson"><i data-lucide="book-open"></i><span>Dars</span><kbd>1</kbd></button>
+        <button class="nav-item" data-view="quiz"><i data-lucide="brain-circuit"></i><span>Quiz</span><kbd>2</kbd></button>
+        <button class="nav-item" data-view="video"><i data-lucide="play-square"></i><span>Video konspekt</span><kbd>3</kbd></button>
+        <button class="nav-item" data-view="progress"><i data-lucide="chart-no-axes-combined"></i><span>Progress</span><kbd>4</kbd></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="sidebar-subject"><span class="subject-dot"></span><div><small>HOZIRGI FAN</small><b id="sidebar-subject">IELTS Writing</b></div><button id="change-subject" class="icon-btn" title="Fanni almashtirish"><i data-lucide="chevron-down"></i></button></div>
+        <div class="sidebar-help"><div class="help-orb"><i data-lucide="lightbulb"></i></div><b>Bir qadam yetarli.</b><p>Qiyin joyda to‘xta. Birga yechamiz.</p></div>
+        <div class="sidebar-user"><div class="avatar-initial" id="sidebar-avatar">S</div><div class="user-meta"><b id="sidebar-name">O‘quvçi</b><small id="sidebar-level">Daraja aniqlanmagan</small></div><button id="reset-profile" class="icon-btn" title="Boshqa profil"><i data-lucide="more-horizontal"></i></button></div>
+      </div>
+    </aside>
+
+    <section class="workspace">
+      <header class="topbar">
+        <div class="mobile-brand"><div class="brand-orb tiny-orb"><span></span></div><b>Sensei <em>AI</em></b></div>
+        <div class="breadcrumb"><span>O‘quv xona</span><i data-lucide="chevron-right"></i><b id="current-section">Dars</b></div>
+        <div class="topbar-actions"><span class="mode-pill" id="mode-pill"><span class="pulse-dot"></span> DEMO REJIM</span><button id="top-profile" class="top-avatar">S</button></div>
+      </header>
+
+      <div class="content-grid">
+        <section class="main-content">
+          <section id="view-lesson" class="view-panel active">
+            <div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-dot"></span> BUGUNGI DARS</div><h1 id="welcome-title">Salom! <span>O‘rganishga tayyormisan?</span></h1><p class="muted" id="welcome-subtitle">Shoshilmaymiz. Har bir mavzuni birga ochamiz.</p></div><div class="date-chip"><i data-lucide="calendar-days"></i><span id="today-label">Bugun</span></div></div>
+            <div id="level-banner" class="level-banner glass-card hidden"><div class="level-badge-orb"><i data-lucide="sparkles"></i></div><div class="level-info"><small>SENING HOZIRGI DARAJANG</small><b id="level-banner-title">O‘rta daraja</b><p id="level-banner-copy">Javoblaring asosida tuzilgan shaxsiy yo‘l xaritasi.</p></div><button class="btn btn-soft btn-small" id="retake-assessment">Qayta aniqlash</button></div>
+            <div class="chat-card glass-card">
+              <div class="chat-header"><div class="chat-title"><div class="sensei-avatar"><div class="avatar-sphere"></div><span class="online-indicator"></span></div><div><b>Sensei</b><small><span class="online-dot"></span> Senga yordam berishga tayyor</small></div></div><div class="chat-header-right"><span class="secure-label"><i data-lucide="lock-keyhole"></i> Shaxsiy dars</span><button id="clear-chat" class="icon-btn" title="Chatni tozalash"><i data-lucide="rotate-ccw"></i></button></div></div>
+              <div id="chat-messages" class="chat-messages"><div class="empty-chat"><div class="empty-orb"><div class="avatar-sphere"></div></div><h3>Har bir bilim savoldan boshlanadi.</h3><p>Biror mavzuni yoz. Men senga javobni tayyor bermayman — uni o‘zing topishingga yordam beraman.</p><div class="starter-prompts"><button class="starter-chip" data-prompt="Bugun qaysi mavzudan boshlaymiz?">Bugun nimadan boshlaymiz?</button><button class="starter-chip" data-prompt="Menga osonroq mashq ber.">Osonroq mashq ber</button><button class="starter-chip" data-prompt="Oldingi xatomni tushuntirib ber.">Oldingi xatomni takrorlaymiz</button></div></div></div>
+              <div id="mentor-note" class="mentor-note hidden"><div class="mentor-note-icon"><i data-lucide="heart-handshake"></i></div><div><b>Sensei eslatmasi</b><p id="mentor-note-text">Qiyin bo‘lsa, bu tabiiy. Birga kichik qadamdan boshlaymiz.</p></div><button class="icon-btn" id="close-mentor-note"><i data-lucide="x"></i></button></div>
+              <div class="typing-row hidden" id="typing-row"><div class="typing-orb"></div><span>Sensei fikrlayapti</span><i></i><i></i><i></i></div>
+              <form id="chat-form" class="chat-composer"><textarea id="chat-input" rows="1" maxlength="5000" placeholder="Savolingni yoz... (Shift + Enter — yangi qator)" required></textarea><div class="composer-bottom"><div class="composer-hint"><i data-lucide="lightbulb"></i><span>Avval o‘zing o‘ylab ko‘rishing uchun yo‘l ko‘rsataman.</span></div><div class="composer-actions"><span id="char-count">0 / 5000</span><button type="submit" id="send-button" class="send-button" aria-label="Yuborish"><i data-lucide="arrow-up"></i></button></div></div></form>
+            </div>
+          </section>
+
+          <section id="view-quiz" class="view-panel hidden">
+            <div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-dot"></span> BILIMNI TEKSHIRISH</div><h1>Bilimingni <span>sinab ko‘r.</span></h1><p class="muted">Sensei zaif mavzularingni hisobga olib 5 ta savol tayyorlaydi.</p></div><div class="heading-icon"><i data-lucide="brain-circuit"></i></div></div>
+            <div class="quiz-intro glass-card" id="quiz-intro"><div class="quiz-orb"><i data-lucide="target"></i></div><div><span class="eyebrow">SHAXSIY QUIZ</span><h2>5 savol. Bitta yangi qadam.</h2><p class="muted">Natija yakunda ko‘rsatiladi. Xato javoblar keyingi darsda takrorlanadi.</p><button id="start-quiz" class="btn btn-primary">Quizni boshlash <i data-lucide="arrow-right"></i></button></div><div class="quiz-meta"><div><b>05</b><small>SAVOL</small></div><div><b>~3</b><small>DAQIQA</small></div></div></div>
+            <div id="quiz-area" class="quiz-area hidden"></div>
+            <div id="quiz-result" class="quiz-result hidden"></div>
+          </section>
+
+          <section id="view-video" class="view-panel hidden">
+            <div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-dot"></span> VIDEODAN O‘RGANISH</div><h1>Videoni <span>bilimga aylantir.</span></h1><p class="muted">Ommaviy YouTube havolasini kirit. Sensei asosiy fikrlarni ajratadi.</p></div><div class="heading-icon"><i data-lucide="clapperboard"></i></div></div>
+            <div class="video-input-card glass-card"><div class="video-input-icon"><i data-lucide="youtube"></i></div><div class="video-input-copy"><b>YouTube video havolasi</b><small>Faqat ommaviy video havolalari tahlil qilinadi.</small></div><form id="video-form" class="video-form"><input type="url" id="youtube-url" placeholder="https://www.youtube.com/watch?v=..." required><button class="btn btn-primary" id="video-submit" type="submit">Tahlil qilish <i data-lucide="sparkles"></i></button></form><div class="video-disclaimer"><i data-lucide="info"></i> Video tahlili uchun Gemini API kaliti kerak. DEMO rejimida boshqa darslar ishlashda davom etadi.</div></div>
+            <div id="video-loading" class="video-loading hidden"><div class="skeleton-line wide"></div><div class="skeleton-line"></div><div class="skeleton-line short"></div></div>
+            <div id="video-result" class="video-result hidden"></div>
+          </section>
+
+          <section id="view-progress" class="view-panel hidden">
+            <div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-dot"></span> SHAXSIY RIVOJLANISH</div><h1>Har qadam <span>hisobda.</span></h1><p class="muted">O‘sishingni ko‘r, keyingi maqsadni belgilab ol.</p></div><div class="heading-icon"><i data-lucide="chart-no-axes-combined"></i></div></div>
+            <div class="progress-stats"><div class="stat-card glass-card"><div class="stat-icon violet"><i data-lucide="target"></i></div><small>TO‘G‘RI JAVOBLAR</small><b id="progress-accuracy">0%</b><span>Umumiy aniqlik</span></div><div class="stat-card glass-card"><div class="stat-icon cyan"><i data-lucide="flame"></i></div><small>KUNLIK STREAK</small><b id="progress-streak">0 kun</b><span>Ketma-ket o‘qish</span></div><div class="stat-card glass-card"><div class="stat-icon pink"><i data-lucide="clipboard-check"></i></div><small>QUIZLAR</small><b id="progress-quizzes">0</b><span>Tugallangan quiz</span></div></div>
+            <div class="progress-grid"><div class="glass-card chart-card"><div class="card-heading"><div><b>Quiz natijalari</b><p class="muted">Oxirgi urinishlar</p></div><span class="tiny-tag">SO‘NGGI 10 TA</span></div><div id="progress-chart" class="bar-chart"><div class="chart-empty">Hozircha natija yo‘q. Birinchi quizni bajar.</div></div></div><div class="glass-card weak-card"><div class="card-heading"><div><b>Mustahkamlash kerak</b><p class="muted">Sensei qayd etgan mavzular</p></div><i data-lucide="bookmark" class="muted-icon"></i></div><div id="weak-topics" class="weak-topics"><div class="empty-weak">Quizdan keyin zaif mavzular shu yerda ko‘rinadi.</div></div></div></div>
+          </section>
+        </section>
+
+        <aside class="right-rail">
+          <div class="profile-card glass-card"><div class="profile-card-top"><span class="eyebrow">SENING PROFILING</span><button class="icon-btn" id="profile-menu"><i data-lucide="ellipsis"></i></button></div><div class="profile-user"><div class="profile-avatar" id="profile-avatar">S</div><div><b id="profile-name">O‘quvçi</b><small id="profile-subject">IELTS Writing</small></div></div><div class="profile-level"><div class="level-ring" id="level-ring"><span id="level-ring-label">?</span></div><div><small>HOZIRGI DARAJA</small><b id="profile-level">Aniqlanmagan</b><span id="profile-level-copy">Avval darajangni aniqlaymiz.</span></div></div><button class="text-link" id="profile-assess">Darajani yangilash <i data-lucide="arrow-up-right"></i></button></div>
+          <div class="daily-card glass-card"><div class="daily-heading"><div><span class="eyebrow">BUGUNGI MAQSAD</span><b>Oz-ozdan, har kuni.</b></div><div class="daily-icon"><i data-lucide="sun"></i></div></div><div class="daily-progress"><div class="daily-progress-track"><span id="daily-progress-fill"></span></div><b id="daily-progress-text">0 / 3 qadam</b></div><div class="daily-steps"><span id="daily-step-chat" class="daily-step"><i data-lucide="message-circle"></i>Dars</span><span id="daily-step-quiz" class="daily-step"><i data-lucide="brain"></i>Quiz</span><span id="daily-step-video" class="daily-step"><i data-lucide="play"></i>Video</span></div></div>
+          <div class="weak-preview glass-card"><div class="card-heading"><div><b>Zaif mavzular</b><p class="muted">Keyingi dars uchun</p></div><i data-lucide="bookmark-check" class="muted-icon"></i></div><div id="rail-weak-topics" class="rail-weak-topics"><span class="subtle-empty">Hali mavzular aniqlanmadi.</span></div></div>
+          <div class="mentor-quote"><div class="quote-mark">“</div><p>Men senga javobni yodlatmayman. Uni o‘zing topishingga yordam beraman.</p><span>— Sensei</span></div>
+        </aside>
+      </div>
+    </section>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
